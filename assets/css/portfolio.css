@@ -294,3 +294,37 @@ dialog .media img{height:min(60vh,64vw);touch-action:pan-y pinch-zoom}
   dialog .media>*{max-height:46vh}
   dialog .sectionhead h2{font-size:24px}
 }
+
+#to-top{
+  position:fixed;
+  z-index:19;
+  right:clamp(8px, 3vw, 48px);
+  bottom:calc(18px + env(safe-area-inset-bottom));
+  display:grid;
+  place-items:center;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  background:var(--ink);
+  color:var(--paper);
+  border:1px solid var(--paper);
+  box-shadow:0 3px 14px #0003;
+}
+#bee:not([hidden]) + #to-top{display:none}
+@media print{
+  @page{margin:10mm}
+  .profile h1{margin:4px 0}
+  .profile .actions{margin:8px 0 12px;font-size:10pt}
+  .profile,.resume{column-gap:4%}
+  .resume{grid-template-columns:1.48fr 1fr;line-height:1.24;padding-top:10px}
+  .resume small,.profile small,.publications small{font-size:8pt}
+  .resume article{padding-bottom:5px}
+  .page .resume h3{margin:5px 0}
+  .publications{padding-top:8px}
+  .publications a{line-height:1.25}
+  .page{padding-bottom:0}
+  .resume article{margin:6px 0}
+  .resume .under{border:0;padding:0;text-decoration:underline;text-underline-offset:1px}
+  .resume ul{margin:5px 0}
+  .resume li+li{margin-top:4px}
+}

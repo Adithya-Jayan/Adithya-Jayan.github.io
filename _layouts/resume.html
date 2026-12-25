@@ -19,7 +19,7 @@ layout: default
   <div>
     <h2>Experience</h2>
     {% for job in page.experience %}
-      {% if forloop.index == 2 %}<h2>Research &amp; coursework</h2>{% endif %}
+      {% if forloop.index == 2 %}<h2>Coursework &amp; projects</h2>{% endif %}
       <article>
         {% if job.start_date %}<small>{{ job.start_date }} – {{ job.end_date | default: 'Present' }}</small>{% endif %}
         <h3>{{ job.title }}</h3>
@@ -44,6 +44,10 @@ layout: default
         <small>{{ edu.year }} · {{ edu.status }}</small>
         <h3>{{ edu.degree }}</h3>
         {{ edu.university }}
+        {% if edu.minor %}
+          <h3>Minor in {{ edu.minor }}</h3>
+          {{ edu.minor_courses }}
+        {% endif %}
       </article>
     {% endfor %}
     <h2>Skills</h2>

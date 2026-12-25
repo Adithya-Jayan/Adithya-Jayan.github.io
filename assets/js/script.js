@@ -42,6 +42,18 @@
   const desktop = matchMedia('(min-width: 769px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const bee = find('#bee');
+  const toTop = find('#to-top');
+  function updateTop(){
+    const hidden = scrollY <= 400;
+    if (toTop.hidden !== hidden) toTop.hidden = hidden;
+  }
+  toTop.onclick = () => {
+    find('.brand').focus({preventScroll:true});
+    window.scrollTo({top:0, behavior:reduced.matches ? 'instant' : 'smooth'});
+  };
+  addEventListener('scroll',updateTop,{passive:true});
+  addEventListener('pageshow',updateTop);
+  updateTop();
   const preview = ['localhost','127.0.0.1'].includes(location.hostname) &&
     new URLSearchParams(location.search).has('bee');
   if (desktop.matches && (preview || Math.random() < 0.01)) {
