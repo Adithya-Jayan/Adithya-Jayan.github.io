@@ -1,8 +1,6 @@
 ---
 layout: projects_gallery
-title: Projects Gallery
-gallery_title: "Projects"
-description: "Everything from Technical projects to Fun ideas"
-hero_image: "https://res.cloudinary.com/dtml8icqh/image/upload/v1760783580/Fracal-Crossroads_ksobmu.jpg"
+title: Projects
+description: Software for musicians and academic projects in digital circuits, robotics, speech recognition, radar imaging and machine learning.
 permalink: /projects/
 ---

@@ -1,8 +1,8 @@
 # Site Configuration
-title: "Adithya Jayan | Electronics & Communication Engineer"
+title: "Adithya Jayan"
 description: "Artsy, Nature-Themed Portfolio | VLSI Design | Digital Art | 3D Modeling"
 baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://adithya-jayan.github.io" # the base hostname & protocol for your site
+url: "https://adithyajayan.in" # the base hostname & protocol for your site
 
 # Collections configuration
 collections:
@@ -33,7 +33,6 @@ exclude:
   - REVAMP_CHECKLIST.md
   - .gitignore
   - README.md
-  - CNAME
   - HomePageElements_Untracked/
   - Google Font info.txt
   - .git/
@@ -41,3 +40,6 @@ exclude:
   - .jekyll-cache/
   - .sass-cache/
   - _site/
+
+
+contact_url: "https://docs.google.com/forms/d/e/1FAIpQLSeD6Boo_Rb04NCZB_E3BYl9k7TB55n37yyd9mtFo7a4E0uZTQ/viewform?usp=sf_link"

@@ -1,0 +1,5 @@
+<div class="cover botanical">
+<svg role="img" aria-label="Illustrated zinnia" viewBox="-130 -130 260 260"><defs><path id="petal" d="M0 1 Q-30 -86 -12 -100 Q0 -107 12 -100 Q30 -86 0 1" fill="#fffcf4" stroke="#bbbf9d"/></defs>{% for i in (0..23) %}
+  <use href="#petal" transform="rotate({{ i | times: 137.5 }}) scale({% if i < 14 %}1{% else %}0.72{% endif %})"/>
+{% endfor %}<circle r="23" fill="#c88026" stroke="#eab644" stroke-width="7" stroke-dasharray="4 2"/></svg>
+</div>

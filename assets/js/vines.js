@@ -1,227 +1,119 @@
-(function () {
-  'use strict';
-
-  /* ── expose Math as globals (matches original spreading-vines style) ── */
-  Object.getOwnPropertyNames(Math).forEach(function (p) { window[p] = Math[p]; });
-  window.hypot = Math.hypot || function (a, b) { return sqrt(a * a + b * b); };
-  window.sign  = Math.sign  || function (a)    { return a > 0 ? 1 : -1; };
-
-  /* ── config ─────────────────────────────────────────────────────────── */
-  var CFG = {
-    nPetals:      5,
-    bloomTime:    4200,   // ms for a flower to fully open
-    maxAge:       13000,  // ms before a vine stops growing
-    growthRate:   0.09,   // px per ms (base)
-    maxVines:     30,
-    maxSeconds:   300,    // total animation length
-    maxFT:        80,     // max frame-time clamp
-    twistFactor:  11,     // lower → more bends & branches
-    branchFactor: 6,
-    pFlower:      0.22,   // probability a node spawns a flower
-    pLeaf:        0.95,   // probability a node spawns a leaf
-    leafGrowTime: 3500,   // ms for a leaf to reach full size
-    initVines:    10      // vines seeded from edges
-  };
-
-  var c   = document.getElementById('vine-canvas');
-  if (!c) return;
-  var ctx = c.getContext('2d');
-  var vines, oldt, elapsed, running;
-
-  function setSize() {
-    // Stable height calculation: measure content, not the body (which includes the canvas)
-    const width = Math.max(document.body.scrollWidth, document.documentElement.scrollWidth, window.innerWidth);
-    
-    // Use the footer position as the definitive "bottom of the wall"
-    const footer = document.querySelector('.site-footer');
-    let height;
-    if (footer) {
-      // height is the top of footer + its height
-      height = footer.offsetTop + footer.offsetHeight;
-    } else {
-      height = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight, window.innerHeight);
-    }
-
-    if (c.width !== width || c.height !== height) {
-      c.width = width;
-      c.height = height;
-    }
+// Two narrow, document-anchored beds. Finished growth is painted only once.
+// Leaf and bloom shapes adapted from assets/js/vines.js.
+(() => {
+  const { PI, sin } = Math;
+  const CFG = {leafGrowTime:1, bloomTime:1, nPetals:5};
+  const wall = document.querySelector('#wall');
+  const edges = [...wall.children];
+  const play = document.querySelector('#play');
+  function save(key,value){
+    try { sessionStorage.setItem('aj-'+key,value); } catch {}
   }
-  
-  setSize();
-  
-  // Use ResizeObserver to detect when Isotope or dynamic content changes the page height
-  if (window.ResizeObserver) {
-    const ro = new ResizeObserver(function() {
-      window.requestAnimationFrame(setSize);
-    });
-    // Observe the body content
-    ro.observe(document.body);
-  } else {
-    window.addEventListener('resize', setSize);
+  function read(key){
+    try { return sessionStorage.getItem('aj-'+key); } catch { return null; }
   }
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let seed, ctx, plants, width, height, density, progress=0, timer=0, last;
+  const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  const color = () => ({h:random(),s:random(),l:random()});
 
-  /* ── edge-spawn helpers ──────────────────────────────────────────────── */
-  function edgeSpawn() {
-    var edge   = floor(random() * 4);
-    var wobble = (random() - 0.5) * 1.3;
-    var push   = 0.85 + random() * 0.45;
-    var x, y, dx, dy;
-    switch (edge) {
-      case 0: x = random() * c.width;  y = 0;        dx = wobble;  dy =  push;  break; // top
-      case 1: x = random() * c.width;  y = c.height; dx = wobble;  dy = -push;  break; // bottom
-      case 2: x = 0;        y = random() * c.height; dx =  push;   dy = wobble; break; // left
-      case 3: x = c.width;  y = random() * c.height; dx = -push;   dy = wobble; break; // right
-    }
-    var l = hypot(dx, dy);
-    return { x: x, y: y, dx: dx / l, dy: dy / l };
-  }
-
-  function newVine(spawn) {
-    var s = spawn || edgeSpawn();
-    return {
-      color:   { h: random(), s: random(), l: random() },
-      root:    { x: s.x, y: s.y },
-      stem:    [ { x: s.x + s.dx * 2, y: s.y + s.dy * 2 } ],
-      flowers: [],
-      leaves:  [],
-      age:     0
+  // The right canvas is mirrored, so negative x is outside either page edge.
+  const maxLength = 1560;
+  function makePlant(base, live, origin, direction, fromTop=false) {
+    const scale = Math.min(1,width/60);
+    const phase = random()*2*PI;
+    const center = (width<55 ? .46 : .30 + random()*.34)*width;
+    const length = maxLength*(.76+.24*random());
+    const bend = Math.min(length*.25, 100+width*1.5);
+    const point = d => {
+      // The top root enters vertically. All stems exit through the side.
+      const t = Math.min(1, fromTop ? 1 : d/bend, (length-d)/bend);
+      const inset = t*t*(3-2*t);
+      const x = center + width*(.15*sin(d/76+phase)+.064*sin(d/35+phase));
+      return {x:-6+(x+6)*inset, y:origin+direction*d};
     };
+    const buds=[];
+    for(let d=12; d<length; d+=scale*32+8){
+      const flower=random()<.18;
+      const angle=(buds.length%2 ? 1:-1)*(.56+random()*1.45);
+      const pos=point(d);
+      if(pos.x<5*scale) continue;
+      // Keep the full leaf silhouette inside the gutter.
+      const room=angle>0 ? width-pos.x : pos.x;
+      buds.push({point:pos, angle, color:color(), size:Math.min((22+random()*28)*scale,room*.96),
+        at:d, paint:flower?paintFlower:paintLeaf});
+    }
+    return {point, length, base, live, buds, scale, tip:0, color:color(),
+      stroke:'hsl('+(90+random()*34)+' 38% '+(24+random()*12)+'%)'};
   }
 
-  function init() {
-    vines   = [];
-    oldt    = 0;
-    elapsed = 30;
-    running = true;
-    for (var i = 0; i < CFG.initVines; i++) vines.push(newVine());
-    requestAnimationFrame(frame);
-  }
+  function layout(force=false){
+    const w=Math.min(205,Math.max(1,Math.floor(document.querySelector('header').getBoundingClientRect().left)-5));
+    // Keep the existing drawing when a filter or theme shortens the page.
+    // The wall clips the canvas without scaling it.
+    const h=Math.max(width===w ? height : 0, Math.ceil(wall.clientHeight/1024)*1024);
+    const ratio=Math.min(devicePixelRatio,2,8192/h);
+    if(!force && width===w && height===h && ratio===density) return;
+    width=w; height=h; density=ratio;
 
-  function growVine(v) {
-    if (v.age > CFG.maxAge) return;
-    v.age += elapsed;
-
-    var n    = v.stem.length,
-        tip  = v.stem[n - 1],
-        prev = v.stem[n - 2] || v.root,
-        dx   = tip.x - prev.x,
-        dy   = tip.y - prev.y,
-        l    = hypot(dx, dy) || 0.001;
-
-    if (random() < 1 / CFG.twistFactor) {
-      var qx = 0.5 - tip.x / c.width,
-          qy = 0.5 - tip.y / c.height;
-
-      v.stem.push({
-        x: tip.x + dx / l + ((n % 2) ? 2 * random() * (abs(qx) > 0.4 ? sign(qx) : sign(random() - 0.5)) : 0),
-        y: tip.y + dy / l + ((n % 2) ? random()     * (abs(qy) > 0.4 ? sign(qy) : sign(random() - 0.5)) : 0)
+    plants=[];
+    for(const [side,edge] of edges.entries()){
+      edge.style.width=width+'px';
+      edge.style.height=height+'px';
+      const [base,live]=[...edge.children].map(canvas=>{
+        canvas.width=Math.ceil(width*density);
+        canvas.height=Math.ceil(height*density);
+        const layer=canvas.getContext('2d');
+        layer.scale(density,density);
+        return layer;
       });
-
-      if (!(n % 2) && random() < CFG.pLeaf) {
-        v.leaves.push({
-          point: { x: tip.x, y: tip.y },
-          angle: random() * 2 * PI,
-          size:  18 + random() * 28,
-          color: { h: random(), s: random(), l: random() },
-          age:   0
-        });
-      }
-
-      if (!(n % 2)) {
-        var r     = random();
-        var bProb = 1 / (vines.length * vines.length + CFG.branchFactor);
-        if (r < bProb && vines.length < CFG.maxVines) {
-          var bdx = dx / l + (random() - 0.5) * 1.2;
-          var bdy = dy / l + (random() - 0.5) * 1.2;
-          var bl  = hypot(bdx, bdy) || 0.001;
-          vines.push(newVine({ x: tip.x, y: tip.y, dx: bdx / bl, dy: bdy / bl }));
-        } else if (r < CFG.pFlower) {
-          v.flowers.push({
-            point: { x: tip.x, y: tip.y },
-            angle: PI + atan2(dx, dy),
-            color: { h: random(), s: random(), l: random() },
-            age:   0
-          });
+      // Stagger roots independently of canvas allocation and page length.
+      // Include offscreen roots whose stems can cross the top or bottom.
+      const spacing=width<55 ? 600 : 330;
+      for(let slot=-Math.ceil(maxLength/spacing);slot*spacing<height;slot++){
+        seed=173 + 719*side + (slot+10)*7919;
+        const start=(slot+.12+.55*random())*spacing;
+        const up=slot%2!==0;
+        if(side===0 && slot===0){
+          plants.push(makePlant(base,live,-1,1,true));
+        } else {
+          plants.push(makePlant(base,live,start+(up?maxLength:0),up?-1:1));
         }
       }
-    } else {
-      /* Normal extension: slide tip forward, steered away from existing leaf coverage */
-      var baseDim = (c.width + c.height) / 2;
-      var repX = 0, repY = 0, repRadius = baseDim * 0.05; // 5% of screen
-      vines.forEach(function (anyVine) {
-        anyVine.leaves.forEach(function (leaf) {
-          var ex = tip.x - leaf.point.x,
-              ey = tip.y - leaf.point.y,
-              ed = hypot(ex, ey);
-          if (ed > 0 && ed < repRadius) {
-            var w = 1 - ed / repRadius;
-            repX += (ex / ed) * w;
-            repY += (ey / ed) * w;
-          }
-        });
-      });
-      /* Blend repulsion into travel direction, capped to avoid sharp turns */
-      var ndx = dx / l, ndy = dy / l;
-      var repLen = hypot(repX, repY);
-      if (repLen > 0.01) {
-        var strength = Math.min(repLen * 0.18, 0.55);
-        ndx += (repX / repLen) * strength;
-        ndy += (repY / repLen) * strength;
-        var nl = hypot(ndx, ndy) || 0.001;
-        ndx /= nl; ndy /= nl;
+    }
+    draw();
+  }
+
+  function draw(){
+    for(const layer of new Set(plants.map(v=>v.live))) layer.clearRect(0,0,width,height);
+    for(const v of plants){
+      const distance=progress*(v.length+100);
+      const tip=Math.min(distance,v.length);
+      if(tip>v.tip){
+        ctx=v.base;
+        ctx.strokeStyle=v.stroke;
+        ctx.lineCap='round';
+        ctx.lineWidth=1+2*v.scale;
+        ctx.beginPath();
+        const from=v.point(v.tip);
+        ctx.moveTo(from.x,from.y);
+        // Subpixel tips on every frame, even when traveling less than one pixel.
+        while(v.tip<tip){
+          v.tip=Math.min(v.tip+2,tip);
+          const pt=v.point(v.tip);
+          ctx.lineTo(pt.x,pt.y);
+        }
+        ctx.stroke();
       }
-      
-      // Scale growth rate to screen size (normalized to 1000px base dimension)
-      var scale = baseDim / 1000;
-      var d = (CFG.growthRate * scale) * elapsed * (0.5 + random());
-      
-      tip.x += d * ndx;
-      tip.y += d * ndy;
-    }
-
-    if (running) {
-      v.leaves.forEach(function (leaf) {
-        if (leaf.age < CFG.leafGrowTime) leaf.age = Math.min(leaf.age + elapsed, CFG.leafGrowTime);
-      });
-    }
-
-    if (v.age >= CFG.maxAge && vines.length < CFG.maxVines) {
-      vines.push(newVine());
+      for(const bud of v.buds){
+        if(bud.at>=distance) break;
+        if(bud.age===1) continue;
+        bud.age=Math.min(1,(distance-bud.at)/100);
+        ctx=bud.age===1?v.base:v.live;
+        bud.paint(bud,v);
+      }
     }
   }
-
-  function paintVine(v) {
-    var maturity = Math.min(v.age / CFG.maxAge, 1);
-    var h  = 82  + v.color.h * 52;
-    var s  = 36  + v.color.s * 32;
-    var lv = 18  + v.color.l * 20;
-
-    ctx.save();
-    ctx.lineCap     = 'round';
-    ctx.lineJoin    = 'round';
-    ctx.lineWidth   = 0.5 + 4.5 * maturity;
-    ctx.strokeStyle = 'hsl(' + h + ',' + s + '%,' + lv + '%)';
-    ctx.shadowColor   = 'hsl(' + h + ',' + s + '%,' + (lv - 8) + '%)';
-    ctx.shadowBlur    = 5;
-    ctx.shadowOffsetX = 1;
-    ctx.shadowOffsetY = 2;
-
-    ctx.beginPath();
-    ctx.moveTo(v.root.x, v.root.y);
-    var i, n;
-    for (i = 0, n = v.stem.length - 1; i < n; i += 2) {
-      ctx.quadraticCurveTo(v.stem[i].x, v.stem[i].y,
-                           v.stem[i + 1].x, v.stem[i + 1].y);
-    }
-    if (i === n) ctx.lineTo(v.stem[i].x, v.stem[i].y);
-    ctx.stroke();
-    ctx.restore();
-
-    v.leaves.forEach(function (leaf) { paintLeaf(leaf, v); });
-    v.flowers.forEach(function (f)   { paintFlower(f, v); });
-  }
-
   function paintLeaf(leaf, v) {
     var rawT     = leaf.age / CFG.leafGrowTime;
     var maturity = 1 - Math.pow(1 - rawT, 3);
@@ -236,9 +128,6 @@
     ctx.rotate(leaf.angle);
 
     ctx.fillStyle     = 'hsl(' + h + ',' + s + '%,' + lv + '%)';
-    ctx.shadowColor   = 'hsl(' + h + ',' + s + '%,' + (lv - 12) + '%)';
-    ctx.shadowBlur    = 6;
-    ctx.shadowOffsetY = 2;
 
     ctx.beginPath();
     ctx.moveTo(0, 0);
@@ -248,7 +137,6 @@
     ctx.fill();
 
     /* Midrib vein */
-    ctx.shadowBlur  = 0;
     ctx.strokeStyle = 'hsl(' + h + ',' + s + '%,' + (lv - 7) + '%)';
     ctx.lineWidth   = 0.55;
     ctx.beginPath();
@@ -261,21 +149,21 @@
 
   function paintFlower(f, v) {
     var maturity = Math.min(f.age / CFG.bloomTime, 1);
+    ctx.save();
+    ctx.translate(f.point.x, f.point.y);
+    ctx.scale(maturity * v.scale, maturity * v.scale);
+    ctx.rotate(f.angle);
     var h  = ((v.color.h + f.color.h) * 0.5) * 360;
     var s  = 50 + f.color.s * 38;
     var lv = 60 + f.color.l * 24;
-    var sigma = ((maturity < 0.505) ? 0.05 : (maturity - 0.5)) * 4 * PI / CFG.nPetals;
+    var sigma = (0.2 + 0.8 * maturity) * 2 * PI / CFG.nPetals;
 
-    ctx.save();
-    ctx.translate(f.point.x, f.point.y);
-    ctx.rotate(f.angle);
+
 
     for (var j = 0; j < CFG.nPetals; j++) {
       ctx.save();
       ctx.rotate(j * sigma);
       ctx.fillStyle   = 'hsl(' + (h + j * 20) + ',' + s + '%,' + lv + '%)';
-      ctx.shadowColor = 'hsl(' + h + ',' + (s - 15) + '%,' + (lv - 30) + '%)';
-      ctx.shadowBlur  = 6;
       ctx.beginPath();
       ctx.bezierCurveTo(maturity * (-5), 1 + maturity * 4,
                         maturity * (-2), 3 + maturity * 9,
@@ -292,28 +180,55 @@
     ctx.beginPath();
     ctx.arc(0, 0, 1.5 + maturity * 2, 0, 2 * PI);
     ctx.fillStyle   = 'hsl(' + (h + 50) + ',88%,' + (lv + 8) + '%)';
-    ctx.shadowColor = 'hsl(' + h + ',55%,' + (lv - 22) + '%)';
-    ctx.shadowBlur  = 4;
     ctx.fill();
 
     ctx.restore();
 
-    if (running && f.age < CFG.bloomTime) {
-      f.age += elapsed;
-      if (f.age > CFG.bloomTime) f.age = CFG.bloomTime;
+  }
+  function stop(){
+    cancelAnimationFrame(timer);
+    timer=0;
+    play.textContent=progress===1?'Regrow vines':'Resume vines';
+  }
+  function tick(now){
+    progress=Math.min(1,progress+Math.max(0,Math.min(50,now-last))/36000);
+    last=now;
+    draw();
+    if(progress<1) timer=requestAnimationFrame(tick);
+    else stop();
+  }
+  function finish(){
+    progress=1;
+    stop();
+    draw();
+    save('growth','1');
+  }
+  play.onclick=()=>{
+    if(timer){
+      stop();
+      save('growth',String(progress));
+      return;
     }
-  }
+    if(progress===1){
+      progress=0;
+      layout(true);
+    }
+    // A return visit opens settled, unless the visitor explicitly paused.
+    save('growth','1');
+    last=performance.now();
+    play.textContent='Pause vines';
+    timer=requestAnimationFrame(tick);
+  };
 
-  function frame(t) {
-    ctx.clearRect(0, 0, c.width, c.height);
-    elapsed = oldt ? Math.min(t - oldt, CFG.maxFT) : 30;
-    if (running) vines.forEach(growVine);
-    vines.forEach(paintVine);
-    running = running && (t < (CFG.maxSeconds + 10) * 1000);
-    oldt    = t;
-    if (running) requestAnimationFrame(frame);
-  }
-
-  /* ── 1 Second Delayed Start ── */
-  setTimeout(init, 1000);
-}());
+  addEventListener('pagehide',()=>{if(timer)finish()});
+  if(window.ResizeObserver) new ResizeObserver(()=>layout()).observe(wall);
+  else addEventListener('resize',()=>layout());
+  reduced.onchange=()=>{if(reduced.matches)finish()};
+  const previous=read('growth');
+  if(reduced.matches) progress=1;
+  else if(previous!==null) progress=Number(previous);
+  layout();
+  if(progress===1) stop();
+  else if(previous===null) play.click();
+  else stop();
+})();

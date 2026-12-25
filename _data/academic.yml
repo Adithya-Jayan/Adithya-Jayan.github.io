@@ -1,0 +1,40 @@
+- title: WalkingBot
+  repo: EC460_WalkingBot
+  tags: Unity · C# · Genetic algorithms
+  description: We trained simulated humanoids to balance in Unity. One unexpected result was that rewarding height encouraged the robots to jump instead of standing still.
+  image: walkingbot.jpg
+  alt: Unity simulation showing the best-performing humanoids highlighted in the back row.
+  caption: WalkingBot after 4,318 generations
+  links:
+    - label: Project report
+      url: https://github.com/Adithya-Jayan/EC460_WalkingBot/blob/main/Project_Report.pdf
+- title: Change detection in radar images
+  repo: IVP_Project_SAR_Change_Detection
+  tags: Image processing · Course project
+  description: We compared two synthetic aperture radar (SAR) images of the same area. Frequency analysis identified likely changes, and logistic regression refined the change map.
+  image: sar.png
+  alt: Two radar images above the predicted change map and ground truth for the same region.
+  caption: Predicted changes compared with ground truth
+  links:
+    - label: Final notebook
+      url: https://github.com/Adithya-Jayan/IVP_Project_SAR_Change_Detection/blob/master/IVP_Project_Final.ipynb
+- title: Kannada speech recognition
+  repo: Kaldi_Kannada_ASR
+  tags: Speech processing · Kaldi
+  description: We compared two ways to recognize spoken Kannada. A monophone model treats each sound independently, while a triphone model also considers its neighbors.
+  image: kaldi.svg
+  alt: Triphone word error rates are lower across all eleven tested language model weights.
+  caption: Word error rates from the archived Kaldi run
+  source: https://github.com/Adithya-Jayan/Kaldi_Kannada_ASR/blob/master/Outupt.txt
+  links:
+    - label: IEEE paper
+      url: https://ieeexplore.ieee.org/document/9767115
+    - label: Related LSTM and wav2vec experiments
+      url: https://github.com/Adithya-Jayan/ASR_Kannada_MajorProject
+- title: Gold prices and financial news
+  repo: News_based_price_prediction
+  tags: IISc · Deep learning course project · 2025
+  description: For a deep learning course at IISc, my classmates and I tested whether combining financial news sentiment with market indicators could help predict whether gold prices in India would rise or fall.
+  image: gold-pipeline.png
+  alt: Proposed workflow combining financial news and price data in an ensemble model.
+  caption: Our initial model design

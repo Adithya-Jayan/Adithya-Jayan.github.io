@@ -1,67 +1,44 @@
 ---
 layout: default
 ---
-
-<section class="gallery-hero animate-on-scroll" style="background-image: url('{{ page.hero_image | relative_url }}');">
-  <div class="hero-overlay"></div>
-  <div class="container">
-    <h1 class="hero-title">{{ page.gallery_title }}</h1>
-    <p class="hero-description">{{ page.description }}</p>
+<small>Software &amp; engineering</small>
+<h1>Projects</h1>
+{% for item in site.projects %}
+<article class="feature">
+  <a class="cover app" href="{{ item.url | relative_url }}"><img src="{{ item.thumbnail }}" alt="{{ item.title }}"></a>
+  <div>
+    <small>{{ item.tags | join: " · " }}</small>
+    <h2><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h2>
+    <p>{{ item.description }}</p>
+    <div class="actions">
+      <a class="primary" href="{{ item.url | relative_url }}">Explore project →</a>
+      {% include project_links.html %}
+    </div>
   </div>
-</section>
-
-<section class="gallery-section animate-on-scroll delay-2">
-  <div class="gallery-filters button-gal-group filters-button-group">
-    <button class="button button-gal-menu is-checked" data-filter="*">Show All</button>
-    {% assign filter_list = "" | split: "," %}
-    {% for item in site.projects %}
-      {% for tag in item.tags %}
-        {% unless filter_list contains tag %}
-          {% assign filter_list = filter_list | push: tag %}
-        {% endunless %}
-      {% endfor %}
-    {% endfor %}
-    
-    {% for filter_name in filter_list %}
-      <button class="button button-gal-menu" data-filter=".{{ filter_name | slugify }}">{{ filter_name }}</button>
-    {% endfor %}
-  </div>
-
-  <div id="gallery" class="grid portfolio-grid project-grid">
-    <div class="grid-sizer"></div>
-    {% for project in site.projects %}
-      {% assign stagger_index = forloop.index | modulo: 6 | plus: 1 %}
-      <div class="grid-item {% for tag in project.tags %}{{ tag | slugify }} {% endfor %}">
-          <article class="project-card animate-on-scroll delay-{{ stagger_index }}" onclick="location.href='{{ project.url | relative_url }}'">
-            <div class="sage-leaf-bg"></div>
-            {% if project.thumbnail %}
-              <img src="{{ project.thumbnail | relative_url }}" alt="{{ project.title }}" class="card-thumbnail" loading="lazy">
-            {% endif %}
-            <div class="card-content">
-              <h3 class="card-title">{{ project.title }}</h3>
-              <p class="card-excerpt">{{ project.summary | default: project.description | truncate: 100 }}</p>
-              
-              <div class="card-links" onclick="event.stopPropagation();">
-                {% if project.website %}
-                  <a href="{{ project.website }}" target="_blank" rel="noopener noreferrer" class="card-link">Website</a>
-                {% endif %}
-                {% if project.github %}
-                  <a href="{{ project.github }}" target="_blank" rel="noopener noreferrer" class="card-link">GitHub</a>
-                {% endif %}
-              </div>
-
-              <div class="card-tags">
-                {% for tag in project.tags %}
-                  <span class="tag">{{ tag }}</span>
-                {% endfor %}
-              </div>
-            </div>
-          </article>
+</article>
+{% endfor %}
+{% include publications.html %}
+<h2 class="academic-heading">Selected academic projects</h2>
+{% for project in site.data.academic %}
+  {% assign figure = '/assets/images/academic/' | append: project.image | relative_url %}
+  <article class="feature academic">
+    <figure>
+      <a href="{{ project.source | default: figure }}">
+        <img src="{{ figure }}" loading="lazy" alt="{{ project.alt | escape }}">
+        <span>{{ project.caption }} ↗</span>
+      </a>
+    </figure>
+    <div>
+      <small>{{ project.tags }}</small>
+      <h2>{{ project.title }}</h2>
+      <p>{{ project.description }}</p>
+      <div class="actions">
+        <a class="primary" href="https://github.com/Adithya-Jayan/{{ project.repo }}">GitHub ↗</a>
+        {% for link in project.links %}
+          <a class="under" href="{{ link.url }}">{{ link.label }} ↗</a>
+        {% endfor %}
       </div>
-    {% endfor %}
-  </div>
-</section>
-
-{{ content }}
-
-{% include leaf_nav.html %}
+    </div>
+  </article>
+{% endfor %}
+<a class="under" href="{{ '/resume/' | relative_url }}">More research and experience →</a>

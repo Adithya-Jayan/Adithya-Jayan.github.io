@@ -1,0 +1,3 @@
+{% if item.thumbnail %}
+<div class="cover"><img src="{{ item.thumbnail | relative_url }}" alt="{{ item.title | escape }}" loading="lazy"></div>
+{% endif %}

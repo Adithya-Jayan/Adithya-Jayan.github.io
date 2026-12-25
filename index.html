@@ -1,33 +1,35 @@
 ---
 layout: default
-title: Home
+title: Digital design engineer and artist
+description: "Adithya Jayan’s portfolio of digital design, software, Blender landscapes and illustration."
+image: https://res.cloudinary.com/dtml8icqh/image/upload/w_1200/v1760783579/Canyon_nlufsa.png
 ---
 
-<section class="hero-section animate-on-scroll">
-  <div class="hero-content">
-    <h1 class="hero-title">Adithya Jayan</h1>
-    <p class="hero-subtitle">Digital Design Engineer & Digital Artist</p>
-    <div class="hero-description">
-      <p>Bridging the gap between high-precision electronics engineering and creativity. Currently designing the future of semiconductors while exploring the wonders of nature, art and music.</p>
-    </div>
-    <div class="hero-cta">
-      <a href="{{ '/projects/' | relative_url }}" class="btn-primary">View Projects</a>
-      <a href="{{ '/art/' | relative_url }}" class="btn-secondary">Explore Art Gallery</a>
-    </div>
-  </div>
+<section class="hero wrap">
+<div class="intro">
+<div class="label role"><svg viewBox="0 0 40 40" width="31" height="31" aria-hidden="true"><g fill="currentColor">
+<ellipse cx="20" cy="20" rx="5" ry="20"/><ellipse cx="20" cy="20" rx="5" ry="20" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="5" ry="20" transform="rotate(90 20 20)"/><ellipse cx="20" cy="20" rx="5" ry="20" transform="rotate(135 20 20)"/></g><circle cx="20" cy="20" r="4" fill="#fff1c5"/></svg>Digital design engineer &amp; artist</div>
+<h1>Adithya <em>Jayan</em></h1>
+<p>I design digital circuits at Texas Instruments India. Outside work, I build tools for musicians and create worlds in Blender.</p>
+<div class="actions"><a class="primary" href="#work">Selected work <span>↓</span></a><a class="under" href="{{ site.baseurl }}/resume/">View résumé ↗</a></div>
+</div>
+<figure>
+<a id="frame" href="{{ site.baseurl }}/art/"><img id="art" fetchpriority="high" sizes="100vw" srcset="https://res.cloudinary.com/dtml8icqh/image/upload/w_800,q_auto,f_auto/v1760783579/Canyon_nlufsa.png 800w, https://res.cloudinary.com/dtml8icqh/image/upload/w_1600,q_auto,f_auto/v1760783579/Canyon_nlufsa.png 1600w" src="https://res.cloudinary.com/dtml8icqh/image/upload/w_1400,q_auto,f_auto/v1760783579/Canyon_nlufsa.png" alt="Sunlit cliffs above a green canyon"></a>
+<figcaption><a class="gallery-link" href="{{ site.baseurl }}/art/" aria-live="polite"><small id="number">01 / 04</small><span id="title">Wonderful Canyon</span><span class="view">View gallery ↗</span></a><div class="arrows js-only"><button id="prev" aria-label="Previous artwork">←</button><button id="next" aria-label="Next artwork">→</button></div></figcaption>
+</figure>
 </section>
-
-<section class="quick-intro animate-on-scroll delay-2" id="About">
-  <div class="intro-grid">
-    <div class="intro-text">
-      <h2 class="section-title">A Quick Intro</h2>
-      <p>Hey there! I'm <strong>Adithya Jayan</strong>, currently working as a Digital Design Engineer at TI India. I'm a graduate from NIT Karnataka with a degree in ECE.</p>
-      <p>I love art and crafts, and this portfolio showcases my creative journey. My work at a major semiconductor corporation involves complex RTL design and verification that excites the problem solver in me, while the creative part of my heart lies in the organic textures of nature and the beauty of sketching and 3D modeling.</p>
-    </div>
-    <div class="intro-image-wrapper">
-      <img src="{{ '/assets/images/Me.png' | relative_url }}" alt="Adithya Jayan" class="intro-image">
-    </div>
-  </div>
+<section class="wrap work" id="work">
+<div class="sectionhead"><h2>Selected work</h2><a href="{{ site.baseurl }}/art/">Art gallery ↗</a></div>
+<div class="grid">
+<a href="{{ site.baseurl }}/projects/myrepertoire-app/">
+<div class="cover app"><img loading="lazy" src="https://raw.githubusercontent.com/Adithya-Jayan/MyRepertoirApp/main/fastlane/metadata/android/en-US/images/icon.png" alt="MyRepertoire instrument icon"></div>
+<small>Flutter · Music</small><h3>MyRepertoire ↗</h3><p>An offline practice library for musicians to keep scores, recordings and session notes together.</p></a>
+<a href="{{ site.baseurl }}/art/#a-world-of-knowledge">
+<div class="cover"><img loading="lazy" src="https://res.cloudinary.com/dtml8icqh/image/upload/w_800,q_auto,f_auto/v1760783581/Library_faj3p9.png" alt="A tiny glowing library inside a sphere"></div>
+<small>Blender · CG Boost challenge</small><h3>A World of Knowledge ↗</h3><p>My take on the library challenge, with a whole room of books tucked inside a miniature world.</p></a>
+<a href="{{ site.baseurl }}/models/white-zinnia/">
+{% assign item = site.models | where: "title", "White Zinnia Angustifolia" | first %}
+{% include model_cover.html %}<small>3D model · Flora</small><h3>White Zinnia ↗</h3><p>A low-poly flower for adding small details to Blender landscapes.</p></a>
+</div>
 </section>
-
-{% include leaf_nav.html %}
+<section id="About" class="wrap about"><div class="portrait"><img loading="lazy" src="{{ site.baseurl }}/assets/images/Me.png" alt="Adithya Jayan"></div><div><h2>About me</h2><p>I studied electronics and communication engineering at NITK Surathkal. My engineering interests span RTL design, verification and hardware for machine learning. I also enjoy sketching and making digital landscapes.</p><a class="under" href="{{ site.baseurl }}/resume/">Experience and education ↗</a></div></section>

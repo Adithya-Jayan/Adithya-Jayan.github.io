@@ -1,74 +1,34 @@
 ---
 layout: gallery
-title: Artwork Gallery
-gallery_title: "Explore AJ's Artworks"
-description: "A diverse collection of digital illustrations, traditional sketches, and fractal art."
-data_file: art
-hero_image: "https://res.cloudinary.com/dtml8icqh/image/upload/v1760783581/Meditation_e8bj4k.jpg"
+title: Art gallery
+description: Digital paintings, Blender scenes and fractal art by Adithya Jayan.
 permalink: /art/
+instagram:
+  - id: CE_3riaAY8x
+    title: IEEE animations
+    caption: Recruitment results for IEEE NITK. My brother created the middle animation.
+  - id: CESC2N-A4rn
+    title: MFL Stars
+    caption: A farewell to our final-year football league players, made with Harikumar.
+  - id: CEY6x_mAnb6
+    title: Creative Aura
+    caption: I designed and created all the digital artwork and animation for Creative Aura’s website, including the blue and white 3D characters and the looping header animations on every page. I also created 3D artwork and animations for Instagram.
+    website: https://www.creativeaura.in/
 ---
-
-<section class="insta-gallery-section">
-  <div class="container">
-    <div class="text-center" style="margin-bottom: 4rem;">
-      <h2 class="section-title">More Creative Projects</h2>
-    </div>
-    <div class="insta-grid">
-      <!-- IEEE Animations -->
-      <div class="insta-item">
-        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/CE_3riaAY8x/" data-instgrm-version="13"></blockquote>
+<section class="instagram">
+  <h2>More on Instagram</h2>
+  <div class="posts">
+    {% for post in page.instagram %}
+    <article>
+      <div class="post-preview">
+        <iframe tabindex="-1" title="{{ post.title }} on Instagram" src="https://www.instagram.com/p/{{ post.id }}/embed/" loading="lazy" allowfullscreen></iframe>
       </div>
-      <!-- Creative Aura -->
-      <div class="insta-item">
-        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/CEY6x_mAnb6/" data-instgrm-version="13"></blockquote>
-      </div>
-      <!-- MFL Stars -->
-      <div class="insta-item">
-        <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/CESC2N-A4rn/" data-instgrm-version="13"></blockquote>
-      </div>
-    </div>
+      <h3><a href="https://www.instagram.com/p/{{ post.id }}/">{{ post.title }} ↗</a></h3>
+      <p class="caption">{{ post.caption }}</p>
+      {% if post.website %}
+      <a class="under caption" href="{{ post.website }}" rel="noreferrer">See the animations in context ↗</a>
+      {% endif %}
+    </article>
+    {% endfor %}
   </div>
 </section>
-
-<script async src="https://www.instagram.com/embed.js"></script>
-
-<style>
-.insta-gallery-section {
-  padding: 8rem 0;
-  background-color: rgba(233, 242, 224, 0.4); /* Light secondary tint */
-  margin: 4rem -3rem;
-  width: calc(100% + 6rem);
-  border-radius: 4rem;
-  position: relative;
-  z-index: 5;
-  display: block !important;
-}
-.insta-gallery-section .container {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 2rem;
-}
-.insta-gallery-section .section-title::after {
-  left: 50%;
-  transform: translateX(-50%);
-}
-.insta-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-  gap: 3rem;
-  justify-items: center;
-  padding: 2rem 0;
-}
-.insta-item {
-  width: 100%;
-  max-width: 540px;
-  background: white;
-  border-radius: 2rem;
-  padding: 1.5rem;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.08);
-  min-height: 600px;
-}
-.text-center {
-  text-align: center;
-}
-</style>

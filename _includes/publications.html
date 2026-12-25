@@ -1,0 +1,9 @@
+<section class="publications">
+  <h2>Selected publications</h2>
+  {% for paper in site.data.publications %}
+    <a href="{{ paper.url }}">
+      <small>{{ paper.venue }}</small>
+      <span>{{ paper.title }} ↗</span>
+    </a>
+  {% endfor %}
+</section>

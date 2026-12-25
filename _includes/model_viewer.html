@@ -1,0 +1,9 @@
+{% if item.sketchfab_id %}
+<div class="viewer">
+  <iframe title="{{ item.title | escape }} interactive 3D model"
+    src="https://sketchfab.com/models/{{ item.sketchfab_id }}/embed?autostart=1&amp;ui_hint=0&amp;preload=1"
+    allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+</div>
+{% else %}
+  {% include model_cover.html %}
+{% endif %}
