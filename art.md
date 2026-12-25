@@ -1,4 +1,5 @@
 ---
+image: https://res.cloudinary.com/dtml8icqh/image/upload/w_1200/v1760783581/Library_faj3p9.png
 layout: gallery
 title: Art gallery
 description: Digital paintings, Blender scenes and fractal art by Adithya Jayan.

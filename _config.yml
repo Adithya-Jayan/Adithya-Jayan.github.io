@@ -1,6 +1,6 @@
 # Site Configuration
 title: "Adithya Jayan"
-description: "Artsy, Nature-Themed Portfolio | VLSI Design | Digital Art | 3D Modeling"
+description: "Digital design engineering, software, 3D landscapes and illustration by Adithya Jayan."
 baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://adithyajayan.in" # the base hostname & protocol for your site
 
@@ -26,6 +26,52 @@ plugins:
 
 # Exclusions
 exclude:
+  # Archived assets stay in Git but are not shipped with the new layouts.
+  - assets/css/main.scss
+  - assets/images/Background.gif
+  - assets/images/Fracal-Crossroads.jpg
+  - assets/images/Me.png
+  - assets/images/Snowman.png
+  - assets/images/button-close.png
+  - assets/images/close.png
+  - assets/images/cover-grid.png
+  - assets/images/icon-link32.png
+  - assets/images/icon-play32.png
+  - assets/images/icon-zoom32.png
+  - assets/images/lightbox-arrow-left.png
+  - assets/images/lightbox-arrow-right.png
+  - assets/images/lightbox-icon-close-compact.png
+  - assets/images/lightbox-icon-close-compact2.png
+  - assets/images/lightbox-icon-close.png
+  - assets/images/loader-black1.gif
+  - assets/images/loader-black2.gif
+  - assets/images/loader-black3.gif
+  - assets/images/loader-black4.gif
+  - assets/images/loader-black5.gif
+  - assets/images/loader-black6.gif
+  - assets/images/loader-black7.gif
+  - assets/images/loader-white1.gif
+  - assets/images/loader-white2.gif
+  - assets/images/loader-white3.gif
+  - assets/images/loader-white4.gif
+  - assets/images/loader-white5.gif
+  - assets/images/loader-white6.gif
+  - assets/images/loader-white7.gif
+  - assets/images/loader.gif
+  - assets/images/loader_bright.gif
+  - assets/images/loader_skype_trans.gif
+  - assets/images/loading.gif
+  - assets/images/next.png
+  - assets/images/not_loaded.png
+  - assets/images/play-button-round.png
+  - assets/images/play-button-square.png
+  - assets/images/prev.png
+  - assets/images/thumbnail.jpg
+  - assets/images/transparent.png
+  - assets/js/jquery-11.0.min.js
+  - assets/js/jquery.fancybox.min.js
+  - assets/js/lightbox-plus-jquery.min.js
+  - assets/js/unitegallery.min.js
   - node_modules
   - vendor
   - reorganize.sh

@@ -1,0 +1,89 @@
+#bee {position:fixed;bottom:30px;right:clamp(14px,3vw,52px);width:60px;height:60px;z-index:20}
+#bee.fly {animation:leave .7s ease-in forwards}
+#bee.enter {animation:arrive 1.2s cubic-bezier(.2,.6,.2,1) both}
+#bee .insect{position:absolute;inset:0;animation:hovering 2.6s ease-in-out infinite}
+#bee:is(:hover,:focus-visible) .insect{animation-play-state:paused}
+@keyframes arrive {
+  from{transform:translate(-105vw, -10vh) rotate(33deg)}
+  55%{transform:translate(-24vw,-19vh) rotate(17deg)}
+  84%{transform:translate(-3vw,5px) rotate(-12deg)}
+  to{transform:none}
+}
+@keyframes hovering {
+  0%,100%{transform:translate(-5px,7px) rotate(-6deg)}
+  50%{transform:translate(5px,-10px) rotate(6deg)}
+}
+@keyframes leave{to{transform:translate(-5vw,-115vh) rotate(-15deg)}}
+@media(prefers-reduced-motion:reduce){#bee,#bee *{animation:none!important}}
+.bee-body {
+  position: absolute;
+  width: 44px;
+  height: 56px;
+  top: 2px;
+  left: 8px;
+  background: repeating-linear-gradient(
+    0deg,
+    #1a1a1a,
+    #1a1a1a 12px,
+    #ffcc00 12px,
+    #ffcc00 24px
+  );
+  border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+  box-shadow: inset -5px -5px 10px rgba(0,0,0,0.4), 0 10px 15px rgba(0,0,0,0.3);
+
+}
+
+.wing {
+  position: absolute;
+  width: 28px;
+  height: 38px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid #ddd;
+  border-radius: 50%;
+  top: -8px;
+  transform-origin: bottom center;
+  box-shadow: inset 0 0 10px rgba(255,255,255,0.5);
+
+}
+
+.wing-left {
+  left: -4px;
+  animation: flutter-left 0.085s linear infinite alternate;
+  transform: translateZ(0);
+}
+.wing-right {
+  right: -4px;
+  animation: flutter-right 0.085s linear infinite alternate;
+  transform: translateZ(0);
+}
+
+.bee-arrow {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 12px solid white;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.5));
+}
+.bee-arrow::after {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: -3px;
+    width: 6px;
+    height: 8px;
+    background-color: white;
+}
+
+@keyframes flutter-left {
+  from { transform: rotate(-20deg) skewY(-10deg) translateZ(0); }
+  to { transform: rotate(-60deg) skewY(-30deg) translateZ(0); }
+}
+@keyframes flutter-right {
+  from { transform: rotate(20deg) skewY(10deg) translateZ(0); }
+  to { transform: rotate(60deg) skewY(30deg) translateZ(0); }
+}

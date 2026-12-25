@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {% seo %}
+{% if page.url == '/404.html' %}<meta name="robots" content="noindex">{% endif %}
 <link rel="preconnect" href="https://res.cloudinary.com">
 <link rel="stylesheet" href="{{ '/assets/css/portfolio.css' | relative_url }}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=DM+Serif+Display:ital@0;1&amp;display=swap">
@@ -39,6 +40,7 @@
   {{ content }}
 </main>
 {% include footer.html %}
+{% include bee.html %}
 <script src="{{ '/assets/js/script.js' | relative_url }}"></script>
 <script src="{{ '/assets/js/vines.js' | relative_url }}"></script>
 </body>

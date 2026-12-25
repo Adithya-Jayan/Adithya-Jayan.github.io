@@ -18,3 +18,6 @@ Set the shared contact form URL in `_config.yml`. Instagram posts use the IDs an
 The shared layout loads `assets/css/portfolio.css`, `assets/js/script.js` and `assets/js/vines.js`. The theme choice persists in local storage. The vine state and artwork selection last for the current tab. Test a fresh session, reduced motion, keyboard navigation and a narrow phone layout before publishing.
 
 The `Anirudh/` folder is an independent portfolio. Preserve it at the root and keep it separate from the collections.
+
+
+On desktop, the bee appears after 400 px of scrolling on 1% of page loads. Preview it on a local server with `/?bee#About`. The override is ignored on the public site. The portrait uses two WebP sizes. Keep the original PNG for future exports.

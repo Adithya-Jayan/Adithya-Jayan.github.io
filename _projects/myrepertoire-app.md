@@ -1,4 +1,5 @@
 ---
+image: "https://raw.githubusercontent.com/Adithya-Jayan/MyRepertoirApp/main/fastlane/metadata/android/en-US/images/icon.png"
 layout: projects
 title: "MyRepertoire App"
 thumbnail: "https://raw.githubusercontent.com/Adithya-Jayan/MyRepertoirApp/main/fastlane/metadata/android/en-US/images/icon.png"

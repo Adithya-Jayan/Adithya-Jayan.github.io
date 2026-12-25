@@ -1,0 +1,6 @@
+<div class="portrait">
+  <img {% if include.lazy %}loading="lazy"{% endif %} decoding="async" alt="Adithya Jayan"
+    src="{{ '/assets/images/portrait.webp' | relative_url }}"
+    srcset="{{ '/assets/images/portrait-small.webp' | relative_url }} 576w, {{ '/assets/images/portrait.webp' | relative_url }} 1152w"
+    sizes="(max-width: 820px) 65vw, 540px">
+</div>

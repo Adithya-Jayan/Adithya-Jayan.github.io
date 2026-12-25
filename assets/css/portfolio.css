@@ -31,7 +31,7 @@ figure{min-width:0}
 figcaption{margin-top:26px;font-size:15px}
 #number{margin-right:16px}
 .arrows{gap:8px}
-.arrows button{width:41px;height:41px;border:1px solid var(--rule);border-radius:50%;font:21px Arial}
+.arrows button{width:44px;height:44px;border:1px solid var(--rule);border-radius:50%;font:21px Arial}
 .arrows button:hover{background:var(--ink);color:var(--paper);text-decoration:none}
 .work,.about,footer{border-top:1px solid var(--rule);padding:48px 0 80px}
 h2{font-size:clamp(38px,4vw,65px)}
@@ -286,4 +286,11 @@ body:has(dialog[open]){overflow:hidden}
 @media print{
   .publications{padding:10px 0;break-inside:avoid;font-size:10pt}
   .publications a{margin-top:6px;grid-template-columns:145px 1fr}
+}
+
+/* Keep gallery navigation reachable on short screens. */
+dialog .media img{height:min(60vh,64vw);touch-action:pan-y pinch-zoom}
+@media(max-height:580px){
+  dialog .media>*{max-height:46vh}
+  dialog .sectionhead h2{font-size:24px}
 }
