@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="theme-color" content="#101e1c">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 {% seo %}
 {% if page.url == '/404.html' %}<meta name="robots" content="noindex">{% endif %}
@@ -38,6 +39,22 @@
 {% include header.html %}
 <main id="main"{% unless page.url == '/' %} class="wrap page"{% endunless %}>
   {{ content }}
+  {% case page.layout %}
+    {% when 'projects_gallery' or 'projects' %}
+      {% assign next_url = '/resume/' %}{% assign next_label = 'Experience and education' %}
+    {% when 'resume' %}
+      {% assign next_url = '/projects/' %}{% assign next_label = 'Projects and research' %}
+    {% when 'gallery' %}
+      {% assign next_url = '/models/' %}{% assign next_label = 'Explore 3D models' %}
+    {% when 'models_gallery' or 'models' %}
+      {% assign next_url = '/art/' %}{% assign next_label = 'Browse the art gallery' %}
+  {% endcase %}
+  {% if next_url %}
+    <div class="continue">
+      <a href="{{ '/#work' | relative_url }}">← All work</a>
+      <a href="{{ next_url | relative_url }}">{{ next_label }} →</a>
+    </div>
+  {% endif %}
 </main>
 {% include footer.html %}
 {% include bee.html %}

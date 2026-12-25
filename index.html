@@ -11,33 +11,53 @@ image: https://res.cloudinary.com/dtml8icqh/image/upload/w_1200/v1760783579/Cany
 <ellipse cx="20" cy="20" rx="5" ry="20"/><ellipse cx="20" cy="20" rx="5" ry="20" transform="rotate(45 20 20)"/><ellipse cx="20" cy="20" rx="5" ry="20" transform="rotate(90 20 20)"/><ellipse cx="20" cy="20" rx="5" ry="20" transform="rotate(135 20 20)"/></g><circle cx="20" cy="20" r="4" fill="#fff1c5"/></svg>Digital design engineer &amp; artist</div>
 <h1>Adithya <em>Jayan</em></h1>
 <p>I design digital circuits at Texas Instruments India. This is where I share my artwork and personal projects.</p>
-<div class="actions"><a class="primary" href="#About">About me <span>↓</span></a><a class="under" href="#work">Selected work ↓</a></div>
+<div class="actions"><a class="primary" href="#About">About me <span>↓</span></a><a class="under" href="#work">Explore my work ↓</a></div>
 </div>
 <figure>
-<a id="frame" href="{{ site.baseurl }}/art/"><img id="art" fetchpriority="high" sizes="100vw" srcset="https://res.cloudinary.com/dtml8icqh/image/upload/w_800,q_auto,f_auto/v1760783579/Canyon_nlufsa.png 800w, https://res.cloudinary.com/dtml8icqh/image/upload/w_1600,q_auto,f_auto/v1760783579/Canyon_nlufsa.png 1600w" src="https://res.cloudinary.com/dtml8icqh/image/upload/w_1400,q_auto,f_auto/v1760783579/Canyon_nlufsa.png" alt="Sunlit cliffs above a green canyon"></a>
-<figcaption><a class="gallery-link" href="{{ site.baseurl }}/art/" aria-live="polite"><small id="number">01 / 04</small><span id="title">Wonderful Canyon</span><span class="view">View gallery ↗</span></a><div class="arrows js-only"><button id="prev" aria-label="Previous artwork">←</button><button id="next" aria-label="Next artwork">→</button></div></figcaption>
+  <div id="frame">
+    <img id="art" fetchpriority="high" sizes="(max-width: 820px) 100vh, 100vw" alt="">
+    <noscript><img src="https://res.cloudinary.com/dtml8icqh/image/upload/w_1400,q_auto,f_auto/v1760783579/Canyon_nlufsa.png" alt="Sunlit cliffs above a green canyon"></noscript>
+  </div>
+  <figcaption><a class="gallery-link" href="{{ site.baseurl }}/art/#wonderful-canyon"><span id="title">Wonderful Canyon</span> ↗</a></figcaption>
 </figure>
 </section>
 <section id="About" class="wrap about">
   {% include portrait.html lazy=true %}
   <div>
     <h2>About me</h2>
-    <p>At Texas Instruments India, I design digital hardware, from a module’s microarchitecture to its RTL implementation. I’m also pursuing an M.Tech at IISc Bangalore. I studied electronics and communication engineering at NITK Surathkal, where I minored in physics.</p>
-    <p>I like sketching, making landscapes in Blender and working on other hobby projects.</p>
-    <a class="under" href="{{ site.baseurl }}/resume/">Experience and education ↗</a>
+    <p>Hey there! I’m Adithya Jayan, currently working as a Digital Design Engineer at TI India. I graduated from NIT Karnataka with a B.Tech in ECE and a minor in Physics. I’m also pursuing my M.Tech in Electronics and Communication at IISc Bangalore.</p>
+    <p>I like sketching, making artworks in Blender and working on other hobby projects.</p>
+    <a class="under" href="{{ site.baseurl }}/resume/">View my résumé →</a>
   </div>
 </section>
 <section class="wrap work" id="work">
-<div class="sectionhead"><h2>Selected work</h2><a href="{{ site.baseurl }}/art/">Art gallery ↗</a></div>
+<h2>Explore my work</h2>
 <div class="grid">
-<a href="{{ site.baseurl }}/projects/myrepertoire-app/">
-<div class="cover app"><img loading="lazy" src="https://raw.githubusercontent.com/Adithya-Jayan/MyRepertoirApp/main/fastlane/metadata/android/en-US/images/icon.png" alt="MyRepertoire instrument icon"></div>
-<small>Flutter · Music</small><h3>MyRepertoire ↗</h3><p>An offline practice library for musicians to keep scores, recordings and session notes together.</p></a>
-<a href="{{ site.baseurl }}/art/#a-world-of-knowledge">
-<div class="cover"><img loading="lazy" src="https://res.cloudinary.com/dtml8icqh/image/upload/w_800,q_auto,f_auto/v1760783581/Library_faj3p9.png" alt="A tiny glowing library inside a sphere"></div>
-<small>Blender · CG Boost challenge</small><h3>A World of Knowledge ↗</h3><p>My take on the library challenge, with a whole room of books tucked inside a miniature world.</p></a>
-<a href="{{ site.baseurl }}/models/white-zinnia/">
-{% assign item = site.models | where: "title", "White Zinnia Angustifolia" | first %}
-{% include model_cover.html %}<small>3D model · Flora</small><h3>White Zinnia ↗</h3><p>A low-poly flower for adding small details to Blender landscapes.</p></a>
+  {% assign project = site.projects | where: "title", "MyRepertoire App" | first %}
+  <article>
+    <a href="{{ '/projects/' | relative_url }}">
+      <div class="cover app"><img loading="lazy" src="{{ project.thumbnail }}" alt=""></div>
+      <h3>Projects →</h3>
+    </a>
+    <p>Personal software projects, academic work and published papers.</p>
+    <a class="featured" href="{{ '/projects/myrepertoire-app/' | relative_url }}">MyRepertoire music app ↗</a>
+  </article>
+  <article>
+    <a href="{{ '/art/' | relative_url }}">
+      <div class="cover"><img loading="lazy" src="https://res.cloudinary.com/dtml8icqh/image/upload/w_800,q_auto,f_auto/v1760783581/Library_faj3p9.png" alt=""></div>
+      <h3>Art gallery →</h3>
+    </a>
+    <p>Blender landscapes, fractals, illustrations and animations.</p>
+    <a class="featured" href="{{ '/art/#a-world-of-knowledge' | relative_url }}">A World of Knowledge ↗</a>
+  </article>
+  <article>
+    <a href="{{ '/models/' | relative_url }}">
+      {% assign item = site.models | where: "title", "White Zinnia Angustifolia" | first %}
+      {% include model_cover.html %}
+      <h3>3D models →</h3>
+    </a>
+    <p>Rotate and zoom in on a low-poly flower made for Blender landscapes.</p>
+    <a class="featured" href="{{ '/models/white-zinnia/' | relative_url }}">White Zinnia ↗</a>
+  </article>
 </div>
 </section>

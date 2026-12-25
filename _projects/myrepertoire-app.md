@@ -9,6 +9,8 @@ github: "https://github.com/Adithya-Jayan/MyRepertoirApp"
 tags: ["Flutter", "Open Source", "Music"]
 ---
 
+<span id="key-features"></span>
+
 ## A practice session
 
 Find a piece in your library, open its score and listen to a reference recording. When you finish playing, log the session so you can look back at your practice history.
@@ -18,6 +20,8 @@ Find a piece in your library, open its score and listen to a reference recording
 - Switch between list and grid views, filter by multiple attributes and customize the sort order.
 - Attach PDFs, Markdown notes, photos, audio recordings and links to videos.
 - Back up the library manually or automatically and restore it from a saved copy.
+
+<span id="architectural-overview--purpose"></span>
 
 ## Offline practice
 

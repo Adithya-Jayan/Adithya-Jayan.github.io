@@ -1,7 +1,9 @@
 ---
 layout: default
 ---
-<a class="under" href="{{ '/projects/' | relative_url }}">← All projects</a>
+<div role="navigation" aria-label="Breadcrumb" class="crumbs">
+  <a href="{{ '/' | relative_url }}">Home</a> / <a href="{{ '/projects/' | relative_url }}">Projects</a>
+</div>
 <article class="feature">
   <div class="cover app"><img src="{{ page.thumbnail }}" alt=""></div>
   <div>

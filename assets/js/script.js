@@ -19,8 +19,9 @@
   });
   function updateTheme() {
     const dark = document.body.dataset.design === 'cinema';
+    find('meta[name="theme-color"]').content = dark ? '#101e1c' : '#faf7ec';
     theme.textContent = dark ? '☀' : '☾';
-    theme.title = dark ? 'Switch to Garden light mode' : 'Switch to Cinema dark mode';
+    theme.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
     theme.setAttribute('aria-label',theme.title);
   }
   theme.onclick = () => {
@@ -94,29 +95,25 @@
 
   if(find('#art')){
     const works = [
-     ['Wonderful Canyon','v1760783579/Canyon_nlufsa.png','Sunlit cliffs above a green canyon'],
-     ['Green Forest · CG Geek study','v1760783579/Forest_uzlhwu.jpg','Sunlight through a green forest'],
-     ['Crossroads','v1760783580/Fracal-Crossroads_ksobmu.jpg','Swirling blue and copper fractal'],
-     ['Snowy Road · tutorial study','v1760783587/Snowy-Road_xovbt6.png','Tracks curving through a snowy wood']
+     ['wonderful-canyon','Wonderful Canyon','v1760783579/Canyon_nlufsa.png','Sunlit cliffs above a green canyon'],
+     ['green-forest','Green Forest · CG Geek study','v1760783579/Forest_uzlhwu.jpg','Sunlight through a green forest'],
+     ['crossroads','Crossroads','v1760783580/Fracal-Crossroads_ksobmu.jpg','Swirling blue and copper fractal'],
+     ['snowy-road','Snowy Road · tutorial study','v1760783587/Snowy-Road_xovbt6.png','Tracks curving through a snowy wood']
     ];
-    let index=0;
-    function show(i){
-      index=(i+works.length)%works.length;
-      try { sessionStorage.setItem('aj-art',index); } catch {}
-      const [name,path,alt]=works[index];
-      const base='https://res.cloudinary.com/dtml8icqh/image/upload/';
-      find('#art').srcset=[800,1600].map(w=>base+'w_'+w+',q_auto,f_auto/'+path+' '+w+'w').join(', ');
-      find('#art').src=base+'w_1600,q_auto,f_auto/'+path;
-      find('#art').alt=alt;
-      find('#title').textContent=name;
-      find('#number').textContent='0'+(index+1)+' / 04';
-    }
-    find('#prev').onclick=()=>show(index-1);
-    find('#next').onclick=()=>show(index+1);
+    // One backdrop per tab, stable on Back and when switching themes.
+    let index = Math.floor(Math.random()*works.length);
     try {
-      const saved = Number(sessionStorage.getItem('aj-art'));
-      if(works[saved] && saved) show(saved);
+      const saved = sessionStorage.getItem('aj-art');
+      if(saved !== null && works[Number(saved)]) index = Number(saved);
+      sessionStorage.setItem('aj-art',index);
     } catch {}
+    const [slug,name,path,alt] = works[index];
+    const base = 'https://res.cloudinary.com/dtml8icqh/image/upload/';
+    find('.gallery-link').hash = slug;
+    find('#title').textContent = name;
+    find('#art').srcset = [800,1600].map(w=>base+'w_'+w+',q_auto,f_auto/'+path+' '+w+'w').join(', ');
+    find('#art').src = base+'w_1600,q_auto,f_auto/'+path;
+    find('#art').alt = alt;
   }
 
   const dialog = find('dialog');
@@ -134,18 +131,25 @@
     find('.filters [role=status]').textContent = active.length + (active.length===1?' work':' works');
   }
   // Restore the filter on Back, keeping direct artwork links visible.
-  for(const btn of filters) btn.onclick = () => {
+  function selectFilter(btn){
     filterGallery(btn);
     const url = new URL(location.href);
     url.hash = '';
     if (btn.dataset.filter==='All') url.searchParams.delete('filter');
     else url.searchParams.set('filter',btn.dataset.filter);
     history.replaceState(history.state,'',url);
-  };
+  }
+  for(const btn of filters) btn.onclick = () => selectFilter(btn);
   function restoreFilter(){
     const selected = new URL(location.href).searchParams.get('filter');
     const match = filters.find(b => b.dataset.filter===selected);
-    filterGallery(!location.hash && match ? match : filters[0]);
+    filterGallery(match || filters[0]);
+    const target = items.find(item => '#'+item.id === location.hash);
+    if(target?.hidden) selectFilter(filters[0]);
+    if(target && dialog.showModal){
+      display(active.indexOf(target));
+      if(!dialog.open) dialog.showModal();
+    } else if(dialog.open) dialog.close();
   }
   restoreFilter();
   addEventListener('hashchange',restoreFilter);
@@ -153,6 +157,10 @@
   function display(index){
     current = (index + active.length) % active.length;
     const item = active[current];
+    const url = new URL(location.href);
+    url.hash = item.id;
+    history.replaceState(history.state,'',url);
+    find('#art-position').textContent = (current+1)+' / '+active.length;
     const link = item.querySelector('a');
     const title = item.querySelector('h2').textContent;
     const video = link.dataset.video;
@@ -197,5 +205,13 @@
     if(e.key==='ArrowRight') next.click();
   };
   dialog.querySelector('.close').onclick = () => dialog.close();
-  dialog.onclose = () => { touch=null; media.replaceChildren(); };
+  dialog.onclose = () => {
+    if(dialog.open) return;
+    touch=null;
+    media.replaceChildren();
+    if(location.hash==='#'+active[current]?.id){
+      history.replaceState(history.state,'',location.pathname+location.search);
+      active[current].querySelector('a').focus();
+    }
+  };
 })();

@@ -12,6 +12,7 @@
   function read(key){
     try { return sessionStorage.getItem('aj-'+key); } catch { return null; }
   }
+  const wide = matchMedia('(min-width: 821px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let seed, ctx, plants, width, height, density, progress=0, timer=0, last;
   const random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
@@ -48,6 +49,7 @@
   }
 
   function layout(force=false){
+    if(!wide.matches) return;
     const w=Math.min(205,Math.max(1,Math.floor(document.querySelector('header').getBoundingClientRect().left)-5));
     // Keep the existing drawing when a filter or theme shortens the page.
     // The wall clips the canvas without scaling it.
@@ -195,40 +197,58 @@
     last=now;
     draw();
     if(progress<1) timer=requestAnimationFrame(tick);
-    else stop();
+    else { stop(); remember(); }
   }
-  function finish(){
-    progress=1;
-    stop();
-    draw();
-    save('growth','1');
+  // Only save at transitions, never on each animation frame.
+  function remember(){
+    save('vines-v2',JSON.stringify({progress,running:!!timer}));
   }
-  play.onclick=()=>{
-    if(timer){
-      stop();
-      save('growth',String(progress));
-      return;
-    }
-    if(progress===1){
-      progress=0;
-      layout(true);
-    }
-    // A return visit opens settled, unless the visitor explicitly paused.
-    save('growth','1');
+  function start(){
     last=performance.now();
     play.textContent='Pause vines';
     timer=requestAnimationFrame(tick);
+  }
+  function restore(){
+    if(!wide.matches) return;
+    let state;
+    try { state=JSON.parse(read('vines-v2')); } catch {}
+    progress=reduced.matches ? 1 : (state?.progress ?? 0);
+    stop();
+    layout(true);
+    if(progress<1 && (state?.running ?? true)) start();
+  }
+  play.onclick=()=>{
+    if(timer) stop();
+    else {
+      if(progress===1){
+        progress=0;
+        layout(true);
+      }
+      start();
+    }
+    remember();
   };
 
-  addEventListener('pagehide',()=>{if(timer)finish()});
+  function suspend(){
+    remember();
+    stop();
+  }
+  wide.onchange=()=>wide.matches ? restore() : suspend();
+  addEventListener('pagehide',()=>{
+    if(wide.matches) suspend();
+  });
+  addEventListener('pageshow',event=>{
+    if(event.persisted) restore();
+  });
   if(window.ResizeObserver) new ResizeObserver(()=>layout()).observe(wall);
   else addEventListener('resize',()=>layout());
-  reduced.onchange=()=>{if(reduced.matches)finish()};
-  const previous=read('growth');
-  if(reduced.matches) progress=1;
-  else if(previous!==null) progress=Number(previous);
-  layout();
-  if(progress===1) stop();
-  else if(previous===null) play.click();
-  else stop();
+  reduced.onchange=()=>{
+    if(wide.matches && reduced.matches){
+      progress=1;
+      stop();
+      draw();
+      remember();
+    }
+  };
+  restore();
 })();

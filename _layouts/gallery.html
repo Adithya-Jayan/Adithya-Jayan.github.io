@@ -2,9 +2,9 @@
 layout: default
 ---
 <small>Digital art &amp; illustration</small>
-<h1>Art gallery</h1>
+<h1 id="gallery">Art gallery</h1>
 <div class="filters js-only" aria-label="Filter artwork" role="group">
-  {% assign filters = "All,3D,2D,Studies,Video" | split: "," %}
+  {% assign filters = "All,3D,2D,Studies,Image,Video,Competition" | split: "," %}
   {% for filter in filters %}
     <button data-filter="{{ filter }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}">{{ filter }}</button>
   {% endfor %}
@@ -31,6 +31,7 @@ layout: default
   <div class="arrows">
     <button aria-label="Previous artwork">←</button>
     <button aria-label="Next artwork">→</button>
+    <span id="art-position" aria-live="polite"></span>
     <a class="under">Open original ↗</a>
   </div>
 </dialog>

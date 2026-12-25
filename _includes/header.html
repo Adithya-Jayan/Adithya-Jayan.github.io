@@ -4,6 +4,7 @@
 <button id="theme" class="js-only" aria-label="Switch theme"></button>
 <button id="menu" aria-expanded="false" aria-controls="nav">Menu ☰</button>
 <nav id="nav">
+{% unless page.url == '/' %}<a class="mobile-about" href="{{ '/#About' | relative_url }}">About me</a>{% endunless %}
 <a href="{{ '/projects/' | relative_url }}" {% if page.url contains '/projects/' %}aria-current="true"{% endif %}>Projects</a>
 <a href="{{ '/art/' | relative_url }}" {% if page.url contains '/art/' %}aria-current="true"{% endif %}>Art</a>
 <a href="{{ '/models/' | relative_url }}" {% if page.url contains '/models/' %}aria-current="true"{% endif %}>3D models</a>
